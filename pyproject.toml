@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "self-upgrade-agent"
+version = "0.1.0"
+description = "A lightweight agent harness with progressive skill disclosure, context governance, and self-upgrading eval loops."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "self-upgrade-agent contributors" }]
+keywords = ["agent", "context-engineering", "skill", "eval", "harness", "llm", "progressive-disclosure"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+# 核心承诺：零强制依赖。所有能力用标准库实现，LLM / tiktoken 都是可选项。
+dependencies = []
+
+[project.optional-dependencies]
+tiktoken = ["tiktoken>=0.5"]
+llm = ["litellm>=1.30"]
+dev = ["pytest>=7.4", "pytest-cov>=4.0"]
+
+[project.scripts]
+self-upgrade = "self_upgrade_agent.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/GGBingo/self-upgrade-agent"
+Issues = "https://github.com/GGBingo/self-upgrade-agent/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
